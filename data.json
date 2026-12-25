@@ -1,7 +1,11 @@
 {
- "generated": "2026-12-23T23:43+00:00",
- "snapshot": true,
- "errors": [],
+ "attempted": "2026-12-25T02:29+00:00",
+ "generated": "2026-12-25T02:29+00:00",
+ "errors": [
+  "Liberty Mountain: trail count not found (page layout changed?)",
+  "Whitetail: trail count not found (page layout changed?)",
+  "Roundtop: trail count not found (page layout changed?)"
+ ],
  "resorts": [
   {
    "id": "liberty",
@@ -9,7 +13,16 @@
    "state": "PA",
    "lat": 39.763,
    "lon": -77.375,
-   "link": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+   "link": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "trails_open": 0,
+   "trails_total": 20,
+   "lifts_open": 0,
+   "lifts_total": 7,
+   "new_snow": 0.0,
+   "new_snow_label": "last 3 days",
+   "stale": true,
+   "source": "OnTheSnow",
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "whitetail",
@@ -17,7 +30,16 @@
    "state": "PA",
    "lat": 39.741,
    "lon": -77.933,
-   "link": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+   "link": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "trails_open": 0,
+   "trails_total": 22,
+   "lifts_open": 0,
+   "lifts_total": 7,
+   "new_snow": 0.0,
+   "new_snow_label": "last 3 days",
+   "stale": true,
+   "source": "OnTheSnow",
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "roundtop",
@@ -27,12 +49,15 @@
    "lon": -76.928,
    "link": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
    "trails_open": 0,
-   "trails_total": 21,
+   "trails_total": 18,
    "lifts_open": 0,
    "lifts_total": 9,
-   "source": "resort site",
+   "source": "OnTheSnow + resort site",
    "checked": "2026-12-23T23:43+00:00",
-   "reported": "December 23, 2026"
+   "reported": "December 23, 2026",
+   "new_snow": 0.0,
+   "new_snow_label": "last 3 days",
+   "stale": true
   },
   {
    "id": "wisp",
@@ -43,12 +68,14 @@
    "link": "https://www.wispresort.com/mountain-report-cams/",
    "trails_open": 0,
    "trails_total": 33,
-   "new_snow": 2,
+   "lifts_open": 0,
+   "lifts_total": 12,
+   "new_snow": 0.0,
    "new_snow_label": "last 48 hrs",
    "depth": "0",
-   "source": "resort site",
-   "checked": "2026-12-23T23:43+00:00",
-   "reported": "December 18, 2026"
+   "reported": "December 23, 2026",
+   "source": "OnTheSnow + resort site",
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "bryce",
@@ -61,11 +88,11 @@
    "trails_total": 12,
    "lifts_open": 3,
    "lifts_total": 5,
-   "new_snow": 0,
+   "new_snow": 0.0,
    "new_snow_label": "last 3 days",
    "depth": "20",
    "source": "OnTheSnow",
-   "checked": "2026-12-23T23:43+00:00"
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "massanutten",
@@ -74,14 +101,14 @@
    "lat": 38.408,
    "lon": -78.754,
    "link": "https://www.onthesnow.com/virginia/massanutten/skireport",
-   "trails_open": 7,
+   "trails_open": 0,
    "trails_total": 23,
-   "lifts_open": 4,
+   "lifts_open": 0,
    "lifts_total": 8,
-   "new_snow": 0,
+   "new_snow": 0.0,
    "new_snow_label": "last 3 days",
    "source": "OnTheSnow",
-   "checked": "2026-12-23T23:43+00:00"
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "wintergreen",
@@ -90,15 +117,15 @@
    "lat": 37.918,
    "lon": -78.944,
    "link": "https://www.onthesnow.com/virginia/wintergreen-resort/skireport",
-   "trails_open": 6,
+   "trails_open": 0,
    "trails_total": 27,
-   "lifts_open": 3,
+   "lifts_open": 0,
    "lifts_total": 6,
-   "new_snow": 0,
+   "new_snow": 0.0,
    "new_snow_label": "last 3 days",
-   "depth": "6–18",
+   "depth": "6\u201318",
    "source": "OnTheSnow",
-   "checked": "2026-12-23T23:43+00:00"
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "homestead",
@@ -111,10 +138,10 @@
    "trails_total": 10,
    "lifts_open": 0,
    "lifts_total": 2,
-   "new_snow": 0,
+   "new_snow": 0.0,
    "new_snow_label": "last 3 days",
    "source": "OnTheSnow",
-   "checked": "2026-12-23T23:43+00:00"
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "canaan",
@@ -127,11 +154,11 @@
    "trails_total": 26,
    "lifts_open": 0,
    "lifts_total": 6,
-   "new_snow": 0,
+   "new_snow": 0.0,
    "new_snow_label": "last 3 days",
-   "depth": "6–12",
+   "depth": "6\u201312",
    "source": "OnTheSnow",
-   "checked": "2026-12-23T23:43+00:00"
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "timberline",
@@ -144,11 +171,11 @@
    "trails_total": 20,
    "lifts_open": 4,
    "lifts_total": 4,
-   "new_snow": 0,
+   "new_snow": 0.0,
    "new_snow_label": "last 3 days",
-   "depth": "12–30",
+   "depth": "12\u201330",
    "source": "OnTheSnow",
-   "checked": "2026-12-23T23:43+00:00"
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "snowshoe",
@@ -161,11 +188,11 @@
    "trails_total": 61,
    "lifts_open": 6,
    "lifts_total": 14,
-   "new_snow": 1,
+   "new_snow": 0.0,
    "new_snow_label": "last 3 days",
    "depth": "42",
    "source": "OnTheSnow",
-   "checked": "2026-12-23T23:43+00:00"
+   "checked": "2026-12-25T02:29+00:00"
   },
   {
    "id": "winterplace",
@@ -178,11 +205,11 @@
    "trails_total": 28,
    "lifts_open": 5,
    "lifts_total": 11,
-   "new_snow": 0,
+   "new_snow": 0.0,
    "new_snow_label": "last 3 days",
    "depth": "15",
    "source": "OnTheSnow",
-   "checked": "2026-12-23T23:43+00:00"
+   "checked": "2026-12-25T02:29+00:00"
   }
  ]
 }
