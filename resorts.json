@@ -1,0 +1,122 @@
+[
+ {
+  "id": "liberty",
+  "name": "Liberty Mountain",
+  "state": "PA",
+  "lat": 39.763,
+  "lon": -77.375,
+  "ots": "pennsylvania/liberty",
+  "url": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+  "parser": "vail"
+ },
+ {
+  "id": "whitetail",
+  "name": "Whitetail",
+  "state": "PA",
+  "lat": 39.741,
+  "lon": -77.933,
+  "ots": "pennsylvania/whitetail-resort",
+  "url": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+  "parser": "vail"
+ },
+ {
+  "id": "roundtop",
+  "name": "Roundtop",
+  "state": "PA",
+  "lat": 40.107,
+  "lon": -76.928,
+  "ots": "pennsylvania/roundtop-mountain-resort",
+  "url": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+  "parser": "vail"
+ },
+ {
+  "id": "wisp",
+  "name": "Wisp",
+  "state": "MD",
+  "lat": 39.557,
+  "lon": -79.363,
+  "ots": "maryland/wisp",
+  "url": "https://www.wispresort.com/mountain-report-cams/",
+  "parser": "wisp"
+ },
+ {
+  "id": "bryce",
+  "name": "Bryce",
+  "state": "VA",
+  "lat": 38.817,
+  "lon": -78.765,
+  "ots": "virginia/bryce-resort",
+  "url": null,
+  "parser": null
+ },
+ {
+  "id": "massanutten",
+  "name": "Massanutten",
+  "state": "VA",
+  "lat": 38.408,
+  "lon": -78.754,
+  "ots": "virginia/massanutten",
+  "url": null,
+  "parser": null
+ },
+ {
+  "id": "wintergreen",
+  "name": "Wintergreen",
+  "state": "VA",
+  "lat": 37.918,
+  "lon": -78.944,
+  "ots": "virginia/wintergreen-resort",
+  "url": null,
+  "parser": null
+ },
+ {
+  "id": "homestead",
+  "name": "Omni Homestead",
+  "state": "VA",
+  "lat": 38.0,
+  "lon": -79.83,
+  "ots": "virginia/the-homestead-ski-area",
+  "url": null,
+  "parser": null
+ },
+ {
+  "id": "canaan",
+  "name": "Canaan Valley",
+  "state": "WV",
+  "lat": 39.025,
+  "lon": -79.463,
+  "ots": "west-virginia/canaan-valley-resort",
+  "url": null,
+  "parser": null
+ },
+ {
+  "id": "timberline",
+  "name": "Timberline",
+  "state": "WV",
+  "lat": 39.045,
+  "lon": -79.4,
+  "ots": "west-virginia/timberline-four-seasons",
+  "url": null,
+  "parser": null
+ },
+ {
+  "id": "snowshoe",
+  "name": "Snowshoe",
+  "state": "WV",
+  "lat": 38.411,
+  "lon": -79.994,
+  "ots": "west-virginia/snowshoe-mountain-resort",
+  "url": null,
+  "parser": null
+ },
+ {
+  "id": "winterplace",
+  "name": "Winterplace",
+  "state": "WV",
+  "lat": 37.59,
+  "lon": -81.12,
+  "ots": "west-virginia/winterplace-ski-resort",
+  "url": null,
+  "parser": null
+ }
+]

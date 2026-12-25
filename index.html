@@ -1,0 +1,407 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Powder Board</title>
+<style>
+:root{--ink:#0d2238;--ice:#eaf4fb;--blue:#1769aa;--mute:#5b7187}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:var(--ink);background:linear-gradient(#cfe6f7,#f6fbff 500px);min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+header{position:relative;height:270px;overflow:hidden;background:linear-gradient(#0b1f3a,#2d6a9f)}
+header svg{position:absolute;bottom:0;width:100%;height:100%}
+header div{position:relative;z-index:1;color:#fff;text-align:center;padding-top:30px}
+h1{margin:0;font-size:2.4rem;letter-spacing:.02em}header p{margin:6px 16px;opacity:.9}
+main{max-width:1080px;margin:auto;padding:16px}
+.bar,.card,#note{background:#fff;border-radius:16px;box-shadow:0 4px 18px #0d22381a}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px;margin-top:-34px;position:relative;z-index:2}
+button,select,input[type=search],input[type=password]{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid #b9d3e8;background:var(--ice);color:var(--ink)}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}.old{color:#a3420b;font-weight:600}
+#note{padding:10px 14px;margin:12px 0;font-size:.9rem;color:var(--mute)}
+#grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{padding:16px;border-top:6px solid var(--blue)}.card.shut{border-top-color:#a9b7c4}
+.card h2{margin:0;font-size:1.2rem;display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:.75rem;background:var(--ice);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.sub,.foot{color:var(--mute);font-size:.8rem}
+.big{font-size:2rem;font-weight:800;margin-top:10px}.big small{font-size:.9rem;font-weight:400}
+.meter{height:10px;background:var(--ice);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#59b7ea,#1769aa)}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px;margin:12px 0;font-size:.9rem}dd{margin:0;font-weight:600}
+a{color:var(--blue)}
+</style></head><body>
+<canvas id="snow"></canvas>
+<header>
+<svg viewBox="0 0 1200 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <circle cx="1000" cy="60" r="28" fill="#f4f8ff" opacity=".9"/>
+ <g transform="matrix(1 0 0 .65 0 94.5)">
+ <path d="M0 270V190L190 90 330 180 520 70 720 195 890 100 1200 220V270Z" fill="#6f9cc4"/>
+ <path d="M520 70l-52 34 26-4 20 16 20-18 34 14ZM190 90l-44 23 28-3 16 14 17-13 24 9ZM890 100l-40 24 26-4 14 12 18-14 26 9Z" fill="#fff"/>
+ <path d="M0 270V230Q200 170 420 232T830 225T1200 215V270Z" fill="#dcecf8"/>
+ <g fill="#173f5f"><path id="t" d="M80 250l16-48 16 48Z"/><use href="#t" x="34" y="8"/><use href="#t" x="960" y="-6"/><use href="#t" x="1000" y="4"/></g>
+ <path d="M0 270V255Q300 225 620 258T1200 245V270Z" fill="#cfe6f7"/></g>
+</svg>
+<div><h1>❄ Powder Board</h1><p id="where">Finding your location…</p></div>
+</header>
+<main>
+<div class="bar">
+ <label>Fence radius <b id="rv"></b> mi<br><input id="radius" type="range" min="25" max="400" step="5" value="150"></label>
+ <label>Sort <select id="sort"><option value="dist">Nearest</option><option value="drive">Shortest drive</option><option value="trails">Most trails open</option><option value="snow">Most new snow</option></select></label>
+ <label><input id="openOnly" type="checkbox"> Open only</label>
+ <button id="refresh">🔄 Refresh reports</button>
+ <button id="gps">📍 Use my GPS</button>
+ <form id="manual"><input id="ll" type="search" placeholder="ZIP code or town" aria-label="ZIP code or town" size="16" enterkeyhint="search"> <button>Search</button></form>
+</div>
+<div id="searchmsg" role="status" style="margin:12px 0 0;font-weight:600"></div>
+<div id="note" role="status"></div>
+<div id="grid"></div>
+<details id="keybox" class="foot"><summary>Drive times: add your Google Maps key</summary>
+<p>The key is saved only in this browser. <input id="key" type="password" placeholder="Paste API key" autocomplete="off"> <button id="savekey">Save key</button> <button id="clearkey">Remove</button></p></details>
+<p class="foot">Location search © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Drive times and road miles: Google Maps. The fence radius is straight-line. Forecasts: <a href="https://open-meteo.com/">Open-Meteo</a> (model estimate). Always confirm with the resort before driving.</p>
+</main>
+<script>window.STARTER={
+ "generated": "2026-12-23T23:43+00:00",
+ "snapshot": true,
+ "errors": [],
+ "resorts": [
+  {
+   "id": "liberty",
+   "name": "Liberty Mountain",
+   "state": "PA",
+   "lat": 39.763,
+   "lon": -77.375,
+   "link": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+  },
+  {
+   "id": "whitetail",
+   "name": "Whitetail",
+   "state": "PA",
+   "lat": 39.741,
+   "lon": -77.933,
+   "link": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+  },
+  {
+   "id": "roundtop",
+   "name": "Roundtop",
+   "state": "PA",
+   "lat": 40.107,
+   "lon": -76.928,
+   "link": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "trails_open": 0,
+   "trails_total": 21,
+   "lifts_open": 0,
+   "lifts_total": 9,
+   "source": "resort site",
+   "checked": "2026-12-23T23:43+00:00",
+   "reported": "December 23, 2026"
+  },
+  {
+   "id": "wisp",
+   "name": "Wisp",
+   "state": "MD",
+   "lat": 39.557,
+   "lon": -79.363,
+   "link": "https://www.wispresort.com/mountain-report-cams/",
+   "trails_open": 0,
+   "trails_total": 33,
+   "new_snow": 2,
+   "new_snow_label": "last 48 hrs",
+   "depth": "0",
+   "source": "resort site",
+   "checked": "2026-12-23T23:43+00:00",
+   "reported": "December 18, 2026"
+  },
+  {
+   "id": "bryce",
+   "name": "Bryce",
+   "state": "VA",
+   "lat": 38.817,
+   "lon": -78.765,
+   "link": "https://www.onthesnow.com/virginia/bryce-resort/skireport",
+   "trails_open": 4,
+   "trails_total": 12,
+   "lifts_open": 3,
+   "lifts_total": 5,
+   "new_snow": 0,
+   "new_snow_label": "last 3 days",
+   "depth": "20",
+   "source": "OnTheSnow",
+   "checked": "2026-12-23T23:43+00:00"
+  },
+  {
+   "id": "massanutten",
+   "name": "Massanutten",
+   "state": "VA",
+   "lat": 38.408,
+   "lon": -78.754,
+   "link": "https://www.onthesnow.com/virginia/massanutten/skireport",
+   "trails_open": 7,
+   "trails_total": 23,
+   "lifts_open": 4,
+   "lifts_total": 8,
+   "new_snow": 0,
+   "new_snow_label": "last 3 days",
+   "source": "OnTheSnow",
+   "checked": "2026-12-23T23:43+00:00"
+  },
+  {
+   "id": "wintergreen",
+   "name": "Wintergreen",
+   "state": "VA",
+   "lat": 37.918,
+   "lon": -78.944,
+   "link": "https://www.onthesnow.com/virginia/wintergreen-resort/skireport",
+   "trails_open": 6,
+   "trails_total": 27,
+   "lifts_open": 3,
+   "lifts_total": 6,
+   "new_snow": 0,
+   "new_snow_label": "last 3 days",
+   "depth": "6–18",
+   "source": "OnTheSnow",
+   "checked": "2026-12-23T23:43+00:00"
+  },
+  {
+   "id": "homestead",
+   "name": "Omni Homestead",
+   "state": "VA",
+   "lat": 38.0,
+   "lon": -79.83,
+   "link": "https://www.onthesnow.com/virginia/the-homestead-ski-area/skireport",
+   "trails_open": 0,
+   "trails_total": 10,
+   "lifts_open": 0,
+   "lifts_total": 2,
+   "new_snow": 0,
+   "new_snow_label": "last 3 days",
+   "source": "OnTheSnow",
+   "checked": "2026-12-23T23:43+00:00"
+  },
+  {
+   "id": "canaan",
+   "name": "Canaan Valley",
+   "state": "WV",
+   "lat": 39.025,
+   "lon": -79.463,
+   "link": "https://www.onthesnow.com/west-virginia/canaan-valley-resort/skireport",
+   "trails_open": 0,
+   "trails_total": 26,
+   "lifts_open": 0,
+   "lifts_total": 6,
+   "new_snow": 0,
+   "new_snow_label": "last 3 days",
+   "depth": "6–12",
+   "source": "OnTheSnow",
+   "checked": "2026-12-23T23:43+00:00"
+  },
+  {
+   "id": "timberline",
+   "name": "Timberline",
+   "state": "WV",
+   "lat": 39.045,
+   "lon": -79.4,
+   "link": "https://www.onthesnow.com/west-virginia/timberline-four-seasons/skireport",
+   "trails_open": 12,
+   "trails_total": 20,
+   "lifts_open": 4,
+   "lifts_total": 4,
+   "new_snow": 0,
+   "new_snow_label": "last 3 days",
+   "depth": "12–30",
+   "source": "OnTheSnow",
+   "checked": "2026-12-23T23:43+00:00"
+  },
+  {
+   "id": "snowshoe",
+   "name": "Snowshoe",
+   "state": "WV",
+   "lat": 38.411,
+   "lon": -79.994,
+   "link": "https://www.onthesnow.com/west-virginia/snowshoe-mountain-resort/skireport",
+   "trails_open": 19,
+   "trails_total": 61,
+   "lifts_open": 6,
+   "lifts_total": 14,
+   "new_snow": 1,
+   "new_snow_label": "last 3 days",
+   "depth": "42",
+   "source": "OnTheSnow",
+   "checked": "2026-12-23T23:43+00:00"
+  },
+  {
+   "id": "winterplace",
+   "name": "Winterplace",
+   "state": "WV",
+   "lat": 37.59,
+   "lon": -81.12,
+   "link": "https://www.onthesnow.com/west-virginia/winterplace-ski-resort/skireport",
+   "trails_open": 10,
+   "trails_total": 28,
+   "lifts_open": 5,
+   "lifts_total": 11,
+   "new_snow": 0,
+   "new_snow_label": "last 3 days",
+   "depth": "15",
+   "source": "OnTheSnow",
+   "checked": "2026-12-23T23:43+00:00"
+  }
+ ]
+}</script>
+<script>
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let offline=false,flashTimer,flash="",data=null,me=store.get("pos"),watch=null;const wx={};
+const miles=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 7917.6*Math.asin(Math.sqrt(h))};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PLACE={liberty:"Liberty Mountain Resort, Fairfield, PA",whitetail:"Whitetail Resort, Mercersburg, PA",roundtop:"Roundtop Mountain Resort, Lewisberry, PA",wisp:"Wisp Resort, McHenry, MD",bryce:"Bryce Resort, Basye, VA",massanutten:"Massanutten Resort, McGaheysville, VA",wintergreen:"Wintergreen Resort, VA",homestead:"The Omni Homestead Resort, Hot Springs, VA",canaan:"Canaan Valley Resort, Davis, WV",timberline:"Timberline Mountain, Davis, WV",snowshoe:"Snowshoe Mountain Resort, WV",winterplace:"Winterplace Ski Resort, Flat Top, WV"};
+const dest=r=>PLACE[r.id]||`${r.name} ski resort, ${r.state}`;
+const mapsLink=r=>"https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent(dest(r))+(me?`&origin=${me.lat},${me.lon}`:"");
+// Drive times are held in memory only, never saved to the phone
+let drive={},driveKey="",driveAt=0,driveBusy=false,driveErr="",gkey=(()=>{try{return localStorage.getItem("gkey")||""}catch{return""}})();
+const hm=s=>{const m=Math.round(s/60);return m<60?m+" min":Math.floor(m/60)+" hr "+m%60+" min"};
+async function drives(list,force){
+ if(!gkey||!me||!list.length||driveBusy)return;
+ const k=me.lat.toFixed(2)+","+me.lon.toFixed(2)+"|"+list.map(r=>r.id).sort();
+ const since=Date.now()-driveAt;
+ if(k===driveKey&&since<(force?6e4:driveErr?3e5:9e5))return;
+ driveBusy=true;if(k!==driveKey)drive={};driveKey=k;driveErr="";
+ try{
+  const res=await fetch("https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",{method:"POST",
+   headers:{"Content-Type":"application/json","X-Goog-Api-Key":gkey,"X-Goog-FieldMask":"destinationIndex,duration,staticDuration,distanceMeters,condition"},
+   body:JSON.stringify({origins:[{waypoint:{location:{latLng:{latitude:me.lat,longitude:me.lon}}}}],destinations:list.map(r=>({waypoint:{address:dest(r)}})),travelMode:"DRIVE",routingPreference:"TRAFFIC_AWARE"})});
+  const j=await res.json();
+  if(!res.ok)throw new Error((j.error||j[0]?.error)?.message||"HTTP "+res.status);
+  const out={};
+  for(const e of j)if(e.condition==="ROUTE_EXISTS"){const t=parseInt(e.duration),n=parseInt(e.staticDuration);
+   out[list[e.destinationIndex||0].id]={t,delay:t-n,mi:(e.distanceMeters||0)/1609.34,at:Date.now()}}
+  drive=out;
+ }catch(e){drive={};driveErr=e.message}
+ driveAt=Date.now();driveBusy=false;render();
+}
+const driveText=r=>{const d=drive[r.id];
+ if(!gkey)return"Add key below";if(!me)return"Set your location";if(!d)return driveBusy?"…":"Unavailable";
+ const late=Math.round(d.delay/60);return `${hm(d.t)}${late>=2?` (+${late} min traffic)`:""}`};
+function locate(){
+ if(!navigator.geolocation)return msg("This browser has no GPS. Search a ZIP code or town instead.");
+ if(watch!==null)navigator.geolocation.clearWatch(watch);
+ watch=navigator.geolocation.watchPosition(p=>{
+   const n={lat:p.coords.latitude,lon:p.coords.longitude};
+   if(!me||miles(me,n)>1){me=n;store.set("pos",me);render()}
+   msg("Using your GPS location (updates as you move).");
+ },e=>msg("GPS unavailable ("+e.message+"). "+(me?`Distances use your LAST SAVED location (${me.lat.toFixed(2)}, ${me.lon.toFixed(2)}).`:"Search a ZIP code or town instead.")),{maximumAge:300000,timeout:15000});
+}
+const age=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" hr ago":Math.round(m/1440)+" days ago"};
+const freshness=r=>{if(!r.checked)return"";const old=r.stale||Date.now()-new Date(r.checked)>216e5;return `<br><span class="${old?"old":""}">${old?"⚠ ":""}Fetched ${age(r.checked)}${r.stale?" (oldest value; latest try had a failure)":""}</span>`};
+const msg=t=>$("where").textContent=t;
+async function forecast(r){
+ const c=wx[r.id];
+ if(c&&(c.busy||Date.now()-c.at<(c.failed?3e5:9e5)))return;
+ wx[r.id]={...c,busy:true};
+ try{
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&current=temperature_2m&temperature_unit=fahrenheit&daily=snowfall_sum&past_days=3&forecast_days=7&precipitation_unit=inch&timezone=auto`;
+  const res=await fetch(u);if(!res.ok)throw 0;
+  const j=await res.json(),s=j.daily.snowfall_sum, sum=a=>a.reduce((x,y)=>x+(y||0),0);
+  wx[r.id]={temp:j.current?.temperature_2m,past:sum(s.slice(0,3)),next:sum(s.slice(3)),at:Date.now()};
+ }catch{wx[r.id]={...c,busy:false,failed:true,at:Date.now()}}
+ render();
+}
+const tempText=w=>w&&w.temp!=null?Math.round(w.temp)+"°F"+(w.failed?" (old)":""):w&&!w.busy?"unavailable":"…";
+const fc=(w,k)=>w&&w[k]!=null?w[k].toFixed(1)+'"'+(w.failed?" (old)":""):w&&w.failed?"unavailable":"…";
+function render(){
+ if(!data)return;
+ const max=+$("radius").value;$("rv").textContent=max;store.set("radius",max);
+ let list=data.resorts.map(r=>({...r,dist:me?miles(me,r):null}));
+ if(me)list=list.filter(r=>r.dist<=max);
+ if($("openOnly").checked)list=list.filter(r=>r.trails_open>0);
+ const s=$("sort").value;
+ list.sort((a,b)=>s=="trails"?(b.trails_open??-1)-(a.trails_open??-1):s=="snow"?(b.new_snow??-1)-(a.new_snow??-1):(a.dist??0)-(b.dist??0));
+ const ok=data.generated,tried=data.attempted;
+ const status=(ok?`Last successful fetch ${new Date(ok).toLocaleString()} (${age(ok)}). `:"No successful fetch yet. ")+(tried&&tried!==ok?`Last try ${age(tried)} got nothing new. `:"");
+ $("note").textContent=(data.snapshot?"STARTER SNAPSHOT, not live. ":"")+status+(ok&&Date.now()-new Date(ok)>864e5?"⚠ More than a day old. ":"")+(me?`${list.length} resorts inside the fence.`:"No location yet, so all resorts are shown.")+(data.errors.length?` ${data.errors.length} source(s) failed on the last run.`:"");
+ if(offline)$("note").textContent="⚠ NOT LIVE: these are saved numbers. Open your dashboard's web address (yourname.github.io/powder-board) in Safari or Chrome, not a file or preview. "+$("note").textContent;
+ if(flash)$("note").textContent=flash+" "+$("note").textContent;
+ if(s=="drive")list.sort((a,b)=>(drive[a.id]?.t??1e9)-(drive[b.id]?.t??1e9));
+ drives(data.resorts.filter(r=>me&&miles(me,r)<=max));
+ if(driveErr)$("note").textContent+=" Google drive times failed: "+driveErr;
+ $("grid").innerHTML=list.map(r=>{
+  forecast(r);const w=wx[r.id],has=r.trails_total>0,open=r.trails_open>0;
+  return `<article class="card ${open?"":"shut"}">
+  <h2>${esc(r.name)}<span class="tag">${!has?"No report":open?"Open":"0 trails open"}</span></h2>
+  <div class="sub">${esc(r.state)}${r.dist!=null?" · "+Math.round(r.dist)+" mi":""}</div>
+  <div class="big">${has?r.trails_open:"–"} <small>${has?"of "+r.trails_total+" trails":"trail count unavailable"}</small></div>
+  <div class="meter"><i style="width:${has?100*r.trails_open/r.trails_total:0}%"></i></div>
+  <dl><dt>Temperature now (estimate)</dt><dd>${tempText(w)}</dd><dt>Drive now</dt><dd>${esc(driveText(r))}</dd>
+  ${drive[r.id]?`<dt class="sub">${Math.round(drive[r.id].mi)} road mi · Google Maps, ${new Date(drive[r.id].at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}</dt><dd></dd>`:""}
+  <dt>Reported new snow${r.new_snow_label?" ("+esc(r.new_snow_label)+")":""}</dt><dd>${r.new_snow!=null?r.new_snow+'"':"–"}</dd>
+  <dt>Base depth</dt><dd>${r.depth!=null?esc(r.depth)+'"':"–"}</dd>
+  <dt>Lifts</dt><dd>${r.lifts_total?r.lifts_open+" / "+r.lifts_total:"–"}</dd>
+  <dt>Modeled snow, past 3 days</dt><dd>${fc(w,"past")}</dd>
+  <dt>Forecast, next 7 days</dt><dd>${fc(w,"next")}</dd></dl>
+  <div class="sub">${r.source?"Source: "+esc(r.source)+(r.reported?" · report dated "+esc(r.reported):""):"Run the scraper to fill this in"}${freshness(r)}<br><a href="${esc(r.link)}" target="_blank" rel="noopener">Official report ↗</a> · <a href="${esc(mapsLink(r))}" target="_blank" rel="noopener">Live directions ↗</a></div></article>`}).join("")||"<p>Nothing matches. Widen the radius.</p>";
+}
+$("radius").value=store.get("radius")||150;
+$("rv").textContent=$("radius").value;
+["radius","sort","openOnly"].forEach(i=>$(i).oninput=render);
+$("gps").onclick=()=>{store.set("place",null);say("");locate()};
+$("refresh").onclick=refresh;
+setInterval(render,6e4);
+const STATES=Object.fromEntries("AL:Alabama,CT:Connecticut,DE:Delaware,DC:District of Columbia,GA:Georgia,KY:Kentucky,MD:Maryland,MA:Massachusetts,NJ:New Jersey,NY:New York,NC:North Carolina,OH:Ohio,PA:Pennsylvania,RI:Rhode Island,SC:South Carolina,TN:Tennessee,VA:Virginia,WV:West Virginia".split(",").map(x=>x.split(":")));
+// plain fetch plus a timer: some viewers can't pass an AbortSignal through
+const getJSON=u=>Promise.race([
+ fetch(u).then(res=>{if(res.status===404)return null;if(!res.ok)throw new Error("HTTP "+res.status);return res.json()}),
+ new Promise((_,no)=>setTimeout(()=>no(new Error("timed out")),8000))]);
+async function nominatim(q,zip){
+ const [hit]=await getJSON("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&"+(zip?"postalcode=":"q=")+encodeURIComponent(q))||[];
+ return hit&&{lat:+hit.lat,lon:+hit.lon,name:hit.display_name};
+}
+async function zippo(q){
+ const p=(await getJSON("https://api.zippopotam.us/us/"+q))?.places?.[0];
+ return p&&{lat:+p.latitude,lon:+p.longitude,name:`${q}, ${p["place name"]}, ${p["state abbreviation"]}`};
+}
+async function meteo(q){
+ const [town,st=""]=q.split(",").map(x=>x.trim()),want=(STATES[st.toUpperCase()]||st).toLowerCase();
+ const list=(await getJSON("https://geocoding-api.open-meteo.com/v1/search?count=20&countryCode=US&name="+encodeURIComponent(town)))?.results||[];
+ const hit=list.find(x=>!want||(x.admin1||"").toLowerCase()===want);
+ return hit&&{lat:hit.latitude,lon:hit.longitude,name:`${hit.name}, ${hit.admin1}`};
+}
+const say=t=>{$("searchmsg").textContent=t};
+$("manual").onsubmit=async e=>{e.preventDefault();const q=$("ll").value.trim();if(!q)return;
+ $("ll").blur();say("Searching for "+q+"…");
+ const zip=/^\d{5}(-\d{4})?$/.test(q),term=zip?q.slice(0,5):q;
+ let hit,problem="";
+ for(const find of zip?[zippo,t=>nominatim(t,true)]:[nominatim,meteo]){
+  try{hit=await find(term)}catch(err){problem=err.message}
+  if(hit)break;
+ }
+ if(!hit)return say(problem?`Location search failed (${problem}). Try again, or use GPS.`:`Nothing found for "${q}". Try "town, state" or a 5-digit ZIP.`);
+ if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}
+ me={lat:hit.lat,lon:hit.lon};store.set("pos",me);store.set("place",hit.name);
+ msg("Searching from "+hit.name);render();
+ const n=data.resorts.filter(r=>miles(me,r)<=+$("radius").value).length;
+ say(`📍 ${hit.name}: ${n?n+" resort(s) inside your fence.":"no listed resorts inside your fence. Widen the radius."}`);
+};
+$("savekey").onclick=()=>{gkey=$("key").value.trim();try{localStorage.setItem("gkey",gkey)}catch{}$("key").value="";driveKey="";$("keybox").open=false;render()};
+$("clearkey").onclick=()=>{gkey="";drive={};driveErr="";try{localStorage.removeItem("gkey")}catch{}render()};
+
+async function refresh(){
+ if(data)drives(data.resorts.filter(r=>me&&miles(me,r)<=+$("radius").value),true);
+ const b=$("refresh");b.disabled=true;b.textContent="Refreshing…";
+ try{
+  if(window.SEED||location.protocol==="file:")flash="This preview file can't fetch new reports. Start the app with the start file.";
+  else{
+   let res=null;try{res=await fetch("refresh",{method:"POST",headers:{"X-Powder":"1"}})}catch{}
+   if(res&&res.ok)flash=(await res.json()).message;
+   else flash="Couldn't run a new fetch here (app not running, or a hosted page). Showing the last published reports.";
+   for(const k in wx)delete wx[k];
+   await load();
+  }
+ }finally{b.disabled=false;b.textContent="🔄 Refresh reports";render();clearTimeout(flashTimer);flashTimer=setTimeout(()=>{flash="";render()},15000)}
+}
+async function load(){
+ let got=window.SEED;
+ if(!got)try{const res=await fetch("data.json?"+Date.now(),{cache:"no-store"});if(!res.ok)throw 0;got=await res.json()}catch{}
+ offline=!got;
+ data=got||data||window.STARTER;
+ render();
+}
+load();if(store.get("place")&&me)msg("Searching from "+store.get("place"));else locate();if(!window.SEED)setInterval(load,9e5);
+(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const c=$("snow"),x=c.getContext("2d"),f=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5}));
+ (function tick(t){c.width=innerWidth;c.height=innerHeight;x.fillStyle="#fff";x.shadowColor="#5b8fb9";x.shadowBlur=3;
+  for(const p of f){p.y=(p.y+p.r*.0004)%1;x.beginPath();x.arc(p.x*c.width+Math.sin(t/1500+p.r*9)*12,p.y*c.height,p.r,0,7);x.fill()}
+  requestAnimationFrame(tick)})(0)})();
+</script></body></html>
