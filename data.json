@@ -1,6 +1,6 @@
 {
- "attempted": "2026-12-25T09:57+00:00",
- "generated": "2026-12-25T09:57+00:00",
+ "attempted": "2026-12-25T13:03+00:00",
+ "generated": "2026-12-25T13:03+00:00",
  "errors": [
   "Liberty Mountain: trail count not found (page layout changed?)",
   "Whitetail: trail count not found (page layout changed?)",
@@ -75,7 +75,7 @@
    "depth": "0",
    "reported": "December 23, 2026",
    "source": "OnTheSnow + resort site",
-   "checked": "2026-12-25T09:57+00:00"
+   "checked": "2026-12-25T13:03+00:00"
   },
   {
    "id": "bryce",
@@ -92,7 +92,7 @@
    "new_snow_label": "last 3 days",
    "depth": "20",
    "source": "OnTheSnow",
-   "checked": "2026-12-25T09:57+00:00"
+   "checked": "2026-12-25T13:03+00:00"
   },
   {
    "id": "massanutten",
@@ -108,7 +108,7 @@
    "new_snow": 0.0,
    "new_snow_label": "last 3 days",
    "source": "OnTheSnow",
-   "checked": "2026-12-25T09:57+00:00"
+   "checked": "2026-12-25T13:03+00:00"
   },
   {
    "id": "wintergreen",
@@ -125,7 +125,7 @@
    "new_snow_label": "last 3 days",
    "depth": "6\u201318",
    "source": "OnTheSnow",
-   "checked": "2026-12-25T09:57+00:00"
+   "checked": "2026-12-25T13:03+00:00"
   },
   {
    "id": "homestead",
@@ -141,7 +141,7 @@
    "new_snow": 0.0,
    "new_snow_label": "last 3 days",
    "source": "OnTheSnow",
-   "checked": "2026-12-25T09:57+00:00"
+   "checked": "2026-12-25T13:03+00:00"
   },
   {
    "id": "canaan",
@@ -158,7 +158,7 @@
    "new_snow_label": "last 3 days",
    "depth": "6\u201312",
    "source": "OnTheSnow",
-   "checked": "2026-12-25T09:57+00:00"
+   "checked": "2026-12-25T13:03+00:00"
   },
   {
    "id": "timberline",
@@ -175,7 +175,7 @@
    "new_snow_label": "last 3 days",
    "depth": "12\u201330",
    "source": "OnTheSnow",
-   "checked": "2026-12-25T09:57+00:00"
+   "checked": "2026-12-25T13:03+00:00"
   },
   {
    "id": "snowshoe",
@@ -192,7 +192,7 @@
    "new_snow_label": "last 3 days",
    "depth": "42",
    "source": "OnTheSnow",
-   "checked": "2026-12-25T09:57+00:00"
+   "checked": "2026-12-25T13:03+00:00"
   },
   {
    "id": "winterplace",
@@ -209,7 +209,7 @@
    "new_snow_label": "last 3 days",
    "depth": "15",
    "source": "OnTheSnow",
-   "checked": "2026-12-25T09:57+00:00"
+   "checked": "2026-12-25T13:03+00:00"
   }
  ]
 }
