@@ -1,6 +1,6 @@
 {
- "attempted": "2026-12-30T04:05+00:00",
- "generated": "2026-12-30T04:05+00:00",
+ "attempted": "2026-12-30T07:23+00:00",
+ "generated": "2026-12-30T07:23+00:00",
  "errors": [
   "Liberty Mountain: trail count not found (page layout changed?)",
   "Whitetail: trail count not found (page layout changed?)",
@@ -75,7 +75,7 @@
    "depth": "13",
    "reported": "December 29, 2026",
    "source": "OnTheSnow + resort site",
-   "checked": "2026-12-30T04:05+00:00"
+   "checked": "2026-12-30T07:23+00:00"
   },
   {
    "id": "bryce",
@@ -92,7 +92,7 @@
    "new_snow_label": "last 3 days",
    "depth": "20",
    "source": "OnTheSnow",
-   "checked": "2026-12-30T04:05+00:00"
+   "checked": "2026-12-30T07:23+00:00"
   },
   {
    "id": "massanutten",
@@ -109,7 +109,7 @@
    "new_snow_label": "last 3 days",
    "depth": "12\u201318",
    "source": "OnTheSnow",
-   "checked": "2026-12-30T04:05+00:00"
+   "checked": "2026-12-30T07:23+00:00"
   },
   {
    "id": "wintergreen",
@@ -126,7 +126,7 @@
    "new_snow_label": "last 3 days",
    "depth": "10\u201318",
    "source": "OnTheSnow",
-   "checked": "2026-12-30T04:05+00:00"
+   "checked": "2026-12-30T07:23+00:00"
   },
   {
    "id": "homestead",
@@ -135,15 +135,15 @@
    "lat": 38.0,
    "lon": -79.83,
    "link": "https://www.onthesnow.com/virginia/the-homestead-ski-area/skireport",
-   "trails_open": 2,
+   "trails_open": 8,
    "trails_total": 10,
    "lifts_open": 2,
    "lifts_total": 2,
    "new_snow": 0.0,
    "new_snow_label": "last 3 days",
-   "depth": "24",
+   "depth": "33",
    "source": "OnTheSnow",
-   "checked": "2026-12-30T04:05+00:00"
+   "checked": "2026-12-30T07:23+00:00"
   },
   {
    "id": "canaan",
@@ -160,7 +160,7 @@
    "new_snow_label": "last 3 days",
    "depth": "12\u201318",
    "source": "OnTheSnow",
-   "checked": "2026-12-30T04:05+00:00"
+   "checked": "2026-12-30T07:23+00:00"
   },
   {
    "id": "timberline",
@@ -177,7 +177,7 @@
    "new_snow_label": "last 3 days",
    "depth": "18\u201336",
    "source": "OnTheSnow",
-   "checked": "2026-12-30T04:05+00:00"
+   "checked": "2026-12-30T07:23+00:00"
   },
   {
    "id": "snowshoe",
@@ -194,7 +194,7 @@
    "new_snow_label": "last 3 days",
    "depth": "50",
    "source": "OnTheSnow",
-   "checked": "2026-12-30T04:05+00:00"
+   "checked": "2026-12-30T07:23+00:00"
   },
   {
    "id": "winterplace",
@@ -211,7 +211,7 @@
    "new_snow_label": "last 3 days",
    "depth": "35",
    "source": "OnTheSnow",
-   "checked": "2026-12-30T04:05+00:00"
+   "checked": "2026-12-30T07:23+00:00"
   }
  ]
 }
