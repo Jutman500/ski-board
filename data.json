@@ -1,6 +1,6 @@
 {
- "attempted": "2026-12-31T18:58+00:00",
- "generated": "2026-12-31T18:58+00:00",
+ "attempted": "2026-12-31T21:50+00:00",
+ "generated": "2026-12-31T21:50+00:00",
  "errors": [
   "Liberty Mountain: trail count not found (page layout changed?)",
   "Whitetail: trail count not found (page layout changed?)",
@@ -75,7 +75,7 @@
    "depth": "14",
    "reported": "December 31, 2026",
    "source": "OnTheSnow + resort site",
-   "checked": "2026-12-31T18:58+00:00"
+   "checked": "2026-12-31T21:50+00:00"
   },
   {
    "id": "bryce",
@@ -92,7 +92,7 @@
    "new_snow_label": "last 3 days",
    "depth": "20",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T18:58+00:00"
+   "checked": "2026-12-31T21:50+00:00"
   },
   {
    "id": "massanutten",
@@ -109,7 +109,7 @@
    "new_snow_label": "last 3 days",
    "depth": "12\u201318",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T18:58+00:00"
+   "checked": "2026-12-31T21:50+00:00"
   },
   {
    "id": "wintergreen",
@@ -126,7 +126,7 @@
    "new_snow_label": "last 3 days",
    "depth": "11\u201322",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T18:58+00:00"
+   "checked": "2026-12-31T21:50+00:00"
   },
   {
    "id": "homestead",
@@ -143,7 +143,7 @@
    "new_snow_label": "last 3 days",
    "depth": "33",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T18:58+00:00"
+   "checked": "2026-12-31T21:50+00:00"
   },
   {
    "id": "canaan",
@@ -160,7 +160,7 @@
    "new_snow_label": "last 3 days",
    "depth": "12\u201318",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T18:58+00:00"
+   "checked": "2026-12-31T21:50+00:00"
   },
   {
    "id": "timberline",
@@ -177,7 +177,7 @@
    "new_snow_label": "last 3 days",
    "depth": "18\u201336",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T18:58+00:00"
+   "checked": "2026-12-31T21:50+00:00"
   },
   {
    "id": "snowshoe",
@@ -186,15 +186,15 @@
    "lat": 38.411,
    "lon": -79.994,
    "link": "https://www.onthesnow.com/west-virginia/snowshoe-mountain-resort/skireport",
-   "trails_open": 26,
+   "trails_open": 25,
    "trails_total": 61,
-   "lifts_open": 6,
+   "lifts_open": 7,
    "lifts_total": 14,
    "new_snow": 8.0,
    "new_snow_label": "last 3 days",
    "depth": "50",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T18:58+00:00"
+   "checked": "2026-12-31T21:50+00:00"
   },
   {
    "id": "winterplace",
@@ -211,7 +211,7 @@
    "new_snow_label": "last 3 days",
    "depth": "36",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T18:58+00:00"
+   "checked": "2026-12-31T21:50+00:00"
   }
  ]
 }
