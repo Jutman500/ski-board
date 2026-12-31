@@ -1,6 +1,6 @@
 {
- "attempted": "2026-12-31T15:58+00:00",
- "generated": "2026-12-31T15:58+00:00",
+ "attempted": "2026-12-31T18:58+00:00",
+ "generated": "2026-12-31T18:58+00:00",
  "errors": [
   "Liberty Mountain: trail count not found (page layout changed?)",
   "Whitetail: trail count not found (page layout changed?)",
@@ -66,7 +66,7 @@
    "lat": 39.557,
    "lon": -79.363,
    "link": "https://www.wispresort.com/mountain-report-cams/",
-   "trails_open": 8,
+   "trails_open": 7,
    "trails_total": 33,
    "lifts_open": 4,
    "lifts_total": 12,
@@ -75,7 +75,7 @@
    "depth": "14",
    "reported": "December 31, 2026",
    "source": "OnTheSnow + resort site",
-   "checked": "2026-12-31T15:58+00:00"
+   "checked": "2026-12-31T18:58+00:00"
   },
   {
    "id": "bryce",
@@ -92,7 +92,7 @@
    "new_snow_label": "last 3 days",
    "depth": "20",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T15:58+00:00"
+   "checked": "2026-12-31T18:58+00:00"
   },
   {
    "id": "massanutten",
@@ -109,7 +109,7 @@
    "new_snow_label": "last 3 days",
    "depth": "12\u201318",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T15:58+00:00"
+   "checked": "2026-12-31T18:58+00:00"
   },
   {
    "id": "wintergreen",
@@ -120,13 +120,13 @@
    "link": "https://www.onthesnow.com/virginia/wintergreen-resort/skireport",
    "trails_open": 15,
    "trails_total": 27,
-   "lifts_open": 5,
+   "lifts_open": 4,
    "lifts_total": 6,
    "new_snow": 1.0,
    "new_snow_label": "last 3 days",
-   "depth": "11\u201325",
+   "depth": "11\u201322",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T15:58+00:00"
+   "checked": "2026-12-31T18:58+00:00"
   },
   {
    "id": "homestead",
@@ -143,7 +143,7 @@
    "new_snow_label": "last 3 days",
    "depth": "33",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T15:58+00:00"
+   "checked": "2026-12-31T18:58+00:00"
   },
   {
    "id": "canaan",
@@ -152,7 +152,7 @@
    "lat": 39.025,
    "lon": -79.463,
    "link": "https://www.onthesnow.com/west-virginia/canaan-valley-resort/skireport",
-   "trails_open": 9,
+   "trails_open": 11,
    "trails_total": 26,
    "lifts_open": 4,
    "lifts_total": 6,
@@ -160,7 +160,7 @@
    "new_snow_label": "last 3 days",
    "depth": "12\u201318",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T15:58+00:00"
+   "checked": "2026-12-31T18:58+00:00"
   },
   {
    "id": "timberline",
@@ -177,7 +177,7 @@
    "new_snow_label": "last 3 days",
    "depth": "18\u201336",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T15:58+00:00"
+   "checked": "2026-12-31T18:58+00:00"
   },
   {
    "id": "snowshoe",
@@ -188,13 +188,13 @@
    "link": "https://www.onthesnow.com/west-virginia/snowshoe-mountain-resort/skireport",
    "trails_open": 26,
    "trails_total": 61,
-   "lifts_open": 7,
+   "lifts_open": 6,
    "lifts_total": 14,
    "new_snow": 8.0,
    "new_snow_label": "last 3 days",
    "depth": "50",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T15:58+00:00"
+   "checked": "2026-12-31T18:58+00:00"
   },
   {
    "id": "winterplace",
@@ -209,9 +209,9 @@
    "lifts_total": 11,
    "new_snow": 0.0,
    "new_snow_label": "last 3 days",
-   "depth": "35",
+   "depth": "36",
    "source": "OnTheSnow",
-   "checked": "2026-12-31T15:58+00:00"
+   "checked": "2026-12-31T18:58+00:00"
   }
  ]
 }
